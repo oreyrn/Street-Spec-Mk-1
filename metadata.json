@@ -1,0 +1,6 @@
+{
+  "name": "Street Spec Detailing",
+  "description": "Mobile car detailing and automotive care in Alberton, Gauteng. Official 2026 pricelist, work gallery, call-out calculator, and booking request.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

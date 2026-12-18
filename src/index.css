@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #2EC4F1;
+  --color-primary-hover: #6BE3EA;
+  --color-primary-active: #1FA8D3;
+  --color-secondary: #1F5FD6;
+  --color-accent: #6BE3EA;
+  --color-bg: #050607;
+  --color-surface: #0E1215;
+  --color-surface-light: #FFFFFF;
+  --color-text: #FFFFFF;
+  --color-text-dark: #0A0A0A;
+  --color-muted: #9AA5B4;
+  --color-border: #1E262D;
+  --color-border-light: #D9DEE4;
+  --color-error: #FF5C5C;
+
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-eyebrow: 'Michroma', system-ui, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-base: 4px;
+  --radius-panel: 8px;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fast: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-eyebrow {
+  font-family: var(--font-eyebrow);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faint outlined-bubble backdrop pattern used sparingly on hero/footer only */
+.bubble-backdrop {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1.5'%3E%3Ccircle cx='38' cy='42' r='22'/%3E%3Ccircle cx='66' cy='68' r='9'/%3E%3Ccircle cx='164' cy='54' r='28'/%3E%3Ccircle cx='120' cy='125' r='14'/%3E%3Ccircle cx='46' cy='170' r='18'/%3E%3Ccircle cx='182' cy='176' r='20'/%3E%3Ccircle cx='152' cy='198' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Gradient divider rule per brand.md */
+.cyan-blue-rule {
+  background: linear-gradient(90deg, #6BE3EA, #1F5FD6);
+}
+
+/* Focus-visible ring per brand.md */
+*:focus-visible {
+  outline: 2px solid #6BE3EA;
+  outline-offset: 3px;
+}
+
+/* Subtle slow hero zoom when static photo is used */
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.hero-slow-zoom {
+  animation: heroSlowZoom 10s ease-out forwards;
+}
+
+/* Scroll reveal helper */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .reveal-item {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-slow-zoom {
+    animation: none;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
